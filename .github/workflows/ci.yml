@@ -17,7 +17,7 @@ jobs:
       # Test-only value. Real secrets are never committed.
       JWT_SECRET: ci-test-secret-not-real-0123456789abcdef0123456789
       JWT_EXPIRE_MINUTES: "60"
-      PLANNER_DB: ${{ runner.temp }}/ci_test.db
+      PLANNER_DB: /tmp/ci_test.db
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
