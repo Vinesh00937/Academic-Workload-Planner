@@ -191,7 +191,7 @@ Workflow `.github/workflows/ci.yml` runs on every **push** and **pull request** 
 |---|---|
 | Local passing run (all tests, coverage) | `docs/ci_evidence/passing_run.txt` |
 | Deliberately failing test output (red build) | `docs/ci_evidence/demo_failure_output.txt` (test `tests/demo_failure/test_demo_fail.py`) |
-| GitHub Actions run | **Team to add:** push to GitHub, open *Actions > CI*, and paste a screenshot of the green run and of a manual run with *run_demo_failure* ticked into `docs/ci_evidence/` |
+| GitHub Actions run | Green run screenshot: `docs/ci_evidence/ci_success.png` (118 tests passed, https://github.com/Vinesh00937/Academic-Workload-Planner/actions) |
 
 # 7. Execution results
 
