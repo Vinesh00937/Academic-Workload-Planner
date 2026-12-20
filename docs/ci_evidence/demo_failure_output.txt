@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: .
+configfile: pytest.ini
+plugins: platformdirs-4.13.0, anyio-4.16.0, cov-7.1.0
+collected 1 item
+
+tests/demo_failure/test_demo_fail.py F                                   [100%]
+
+=================================== FAILURES ===================================
+___________________ test_deliberate_failure_for_ci_evidence ____________________
+
+    def test_deliberate_failure_for_ci_evidence():
+>       assert 2 + 2 == 5, "Deliberate failure: demonstrates that CI turns red when a test fails."
+E       AssertionError: Deliberate failure: demonstrates that CI turns red when a test fails.
+E       assert (2 + 2) == 5
+
+tests/demo_failure/test_demo_fail.py:10: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/demo_failure/test_demo_fail.py::test_deliberate_failure_for_ci_evidence
+========================= 1 failed, 1 warning in 0.02s =========================

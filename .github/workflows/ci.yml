@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_demo_failure:
+        description: "Also run the deliberately failing test (to capture red-build evidence)"
+        type: boolean
+        default: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # Test-only value. Real secrets are never committed.
+      JWT_SECRET: ci-test-secret-not-real-0123456789abcdef0123456789
+      JWT_EXPIRE_MINUTES: "60"
+      PLANNER_DB: ${{ runner.temp }}/ci_test.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run unit + integration tests with coverage
+        run: pytest --cov=app --cov-report=term-missing --junitxml=junit.xml
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: junit.xml
+      - name: Deliberately failing test (optional, manual runs only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_demo_failure }}
+        run: pytest tests/demo_failure

@@ -1,0 +1,8 @@
+tests/integration/test_seed.py ..                                        [ 91%]
+tests/integration/test_workflows.py ..........                           [100%]
+
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 118 passed, 1 warning in 19.28s ========================
