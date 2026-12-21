@@ -69,3 +69,5 @@ conflicts, scheduler and the Streamlit UI. Each member commits their own modules
 - Vinesh Kumar (2412194)
 - Shaheer Ahmed (2412187)
 - Susheel Kumar (2412189)
+
+App verification: Dashboard and Tasks checked by Shaheer Ahmed on 21 December 2026.
