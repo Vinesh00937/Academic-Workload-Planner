@@ -65,3 +65,7 @@ app/core, app/db   config, JWT, schema, seed     docs/                 SRS, SDS,
 Work in feature branches, open pull requests into `main`; CI must be green before merging. Suggested split for three
 members: (1) auth, JWT, authorization, admin; (2) tasks, courses, dependencies, priority, analytics; (3) workload,
 conflicts, scheduler and the Streamlit UI. Each member commits their own modules.
+## Team Members
+- Vinesh Kumar (2412194)
+- Shaheer Ahmed (2412187)
+- Susheel Kumar (2412189)
